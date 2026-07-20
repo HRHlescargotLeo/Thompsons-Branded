@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesothelioma Claims — Thompsons (wireframe)</title>
+<style>
+/* ============================================================================
+   Thompsons Solicitors — branded wireframe stylesheet
+   Palette & type derived from Thompsons Brand Guidelines v1.0 + RFP look-and-feel:
+   - Thompsons Red (#E52713) as primary brand anchor, reserved for CTAs & key-message device
+   - Navy (#0A2240) as structural workhorse (headers/footers/text) — "expand beyond heavy red"
+   - Teal (#00857E) supporting accent
+   - Condensed bold display (Headlines Core Bold -> Oswald), serif italic for the
+     "...for you" key-message device (Le Monde Livre -> Georgia serif), clean sans body (Texta -> system)
+   - WCAG AA contrast throughout
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root{
+  /* Brand */
+  --red:#E52713;
+  --red-dark:#C21F0F;
+  --navy:#0A2240;
+  --navy-2:#132E52;
+  --navy-deep:#06182E;
+  --teal:#00857E;
+  --teal-light:#5CB8B2;
+  --burnt:#EAAA00;
+
+  /* Neutrals */
+  --ink:#1A2230;
+  --muted:#5C6675;
+  --line:#DDE2E8;
+  --line-strong:#C2C9D2;
+  --bg:#F4F6F8;
+  --surface:#FFFFFF;
+  --panel:#F0F3F6;
+  --panel-2:#E7ECF1;
+
+  /* Semantic */
+  --link:var(--navy);
+  --link-hover:var(--red);
+  --focus:#0A2240;
+  --accent:var(--red);
+
+  --radius:10px;
+  --radius-sm:5px;
+  --shadow:0 1px 2px rgba(10,34,64,.05), 0 3px 10px rgba(10,34,64,.06);
+  --shadow-hover:0 4px 12px rgba(10,34,64,.10), 0 12px 28px rgba(10,34,64,.10);
+
+  --display:"Oswald", "Arial Narrow", system-ui, sans-serif;
+  --serif:Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--bg);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{ max-width:1200px; margin:0 auto; padding:0 24px; }
+a{ color:var(--link); text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; }
+a:hover{ color:var(--link-hover); }
+
+h1,h2,h3,h4{ font-family:var(--display); font-weight:700; margin:0 0 12px; line-height:1.08; letter-spacing:.005em; text-transform:uppercase; }
+h1{ font-size:44px; }
+h2{ font-size:28px; }
+h3{ font-size:16px; letter-spacing:.02em; }
+p{ margin:0 0 14px; }
+.muted{ color:var(--muted); font-size:14px; }
+ul{ margin:0; padding:0; list-style:none; }
+main{ display:block; }
+
+/* Serif italic accent — the "...for you" key-message device */
+.for-you{ font-family:var(--serif); font-style:italic; text-transform:none; font-weight:400; letter-spacing:0; }
+.text-red{ color:var(--red); }
+
+/* Utility bar */
+.utility-bar{ background:var(--navy-deep); color:#C3CDDB; font-size:12.5px; }
+.utility-inner{ display:flex; justify-content:space-between; align-items:center; padding:8px 24px; }
+.utility-left a, .utility-right a{ color:#C3CDDB; margin-right:16px; text-decoration:none; }
+.utility-left a:hover, .utility-right a:hover{ color:#fff; }
+.utility-right .phone{ font-weight:700; color:#fff; margin-left:10px; font-size:13.5px; }
+
+/* Header */
+.site-header{ border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:40; box-shadow:0 1px 0 rgba(10,34,64,.04); }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; padding:15px 24px; gap:20px; }
+.logo{ font-family:var(--display); font-weight:700; letter-spacing:.02em; font-size:22px; color:var(--navy); text-decoration:none; white-space:nowrap; text-transform:uppercase; display:inline-flex; align-items:center; gap:9px; }
+.logo::before{ content:"T"; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; background:var(--red); color:#fff; border-radius:3px; font-size:20px; font-weight:700; }
+.logo span{ display:block; font-family:var(--body); font-weight:600; font-size:9.5px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase; margin-top:-2px; }
+.main-nav > ul{ display:flex; gap:2px; flex-wrap:wrap; }
+.main-nav a{ color:var(--navy); text-decoration:none; font-size:14.5px; font-weight:600; padding:9px 14px; border-radius:6px; display:block; }
+.main-nav li.active > .nav-item-row > a, .main-nav li.active > a{ color:var(--red); }
+.main-nav a:hover{ background:var(--panel); color:var(--red); }
+.header-actions{ display:flex; align-items:center; gap:12px; }
+.icon-link{ font-size:16px; text-decoration:none; border:1px solid var(--line-strong); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; color:var(--navy); background:var(--surface); }
+.icon-link:hover{ border-color:var(--navy); }
+.nav-toggle{ display:none; background:var(--surface); border:1px solid var(--line-strong); border-radius:6px; width:40px; height:40px; align-items:center; justify-content:center; cursor:pointer; font-size:18px; color:var(--navy); }
+
+/* Dropdown submenus */
+.main-nav li.has-dropdown{ position:relative; }
+.nav-item-row{ display:flex; align-items:center; }
+.dropdown-toggle{ display:none; background:none; border:none; cursor:pointer; padding:8px 4px; font-size:11px; color:var(--muted); }
+.dropdown{ list-style:none; margin:0; padding:0; }
+@media (min-width:861px){
+  .dropdown{
+    display:block; visibility:hidden; opacity:0;
+    position:absolute; top:100%; left:0; padding-top:12px; margin-top:0;
+    min-width:280px; z-index:70;
+  }
+  .dropdown-inner{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-hover); padding:8px; border-top:3px solid var(--red);
+  }
+  .main-nav li.has-dropdown:hover .dropdown,
+  .main-nav li.has-dropdown:focus-within .dropdown{
+    visibility:visible; opacity:1;
+  }
+  .dropdown li a{ display:block; padding:9px 12px; font-size:14px; font-weight:500; border-radius:6px; color:var(--navy); text-decoration:none; }
+  .dropdown li a:hover{ background:var(--panel); color:var(--red); }
+}
+
+/* Breadcrumb */
+.breadcrumb{ font-size:12.5px; color:var(--muted); padding:18px 0 0; }
+.breadcrumb a{ color:var(--muted); text-decoration:none; }
+.breadcrumb a:hover{ text-decoration:underline; color:var(--red); }
+.breadcrumb .sep{ color:#AEB6C1; margin:0 3px; }
+.breadcrumb .crumb-current{ color:var(--navy); font-weight:700; }
+
+/* Buttons */
+.btn{ display:inline-block; padding:13px 24px; border-radius:var(--radius-sm); border:2px solid var(--red); text-decoration:none; font-weight:700; font-size:14.5px; cursor:pointer; line-height:1.2; font-family:var(--body); letter-spacing:.01em; }
+.btn-primary{ background:var(--red); color:#fff; border-color:var(--red); }
+.btn-primary:hover{ background:var(--red-dark); border-color:var(--red-dark); color:#fff; }
+.btn-secondary{ background:transparent; color:var(--navy); border-color:var(--navy); }
+.btn-secondary:hover{ background:var(--navy); color:#fff; }
+.btn-sm{ padding:9px 16px; font-size:13.5px; }
+.btn:disabled, .btn[aria-disabled="true"]{ opacity:.5; cursor:not-allowed; }
+
+/* Sections */
+.section{ padding:38px 0; }
+.section-tight{ padding:16px 0; }
+.eyebrow{ font-family:var(--body); text-transform:uppercase; letter-spacing:.14em; font-size:12px; color:var(--teal); font-weight:700; margin-bottom:8px; }
+
+/* Hero — key-message device */
+.hero{ background:var(--navy); color:#fff; padding:64px 0; position:relative; overflow:hidden; border-bottom:5px solid var(--red); }
+.hero::after{ content:""; position:absolute; top:0; right:0; width:38%; height:100%;
+  background:linear-gradient(135deg, rgba(0,133,126,.28), rgba(10,34,64,0) 70%); pointer-events:none; }
+.hero .wrap{ position:relative; z-index:1; }
+.hero h1{ max-width:800px; color:#fff; font-size:52px; line-height:1.02; }
+.hero h1 .text-red{ color:#FF5A48; }
+.hero p.lead{ max-width:620px; font-size:18px; color:#D6DEEA; font-family:var(--body); }
+.hero .eyebrow{ color:var(--teal-light); }
+
+/* Page intro (non-hero H1 pages) */
+.page-head{ background:var(--surface); border-bottom:1px solid var(--line); padding:34px 0; }
+.page-head h1{ color:var(--navy); font-size:38px; }
+.page-head p.lead{ max-width:680px; font-size:17px; color:var(--muted); font-family:var(--body); }
+.lead{ font-size:17px; }
+
+/* Image placeholder */
+.img-ph{
+  background:
+    linear-gradient(135deg, rgba(10,34,64,.04), rgba(0,133,126,.05)),
+    repeating-linear-gradient(45deg, #eef1f4, #eef1f4 11px, #e6eaee 11px, #e6eaee 22px);
+  border:1px solid var(--line); border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
+  width:100%;
+}
+
+/* Grid / cards */
+.grid{ display:grid; gap:18px; }
+.grid-2{ grid-template-columns:repeat(2, 1fr); }
+.grid-3{ grid-template-columns:repeat(3, 1fr); }
+.grid-4{ grid-template-columns:repeat(4, 1fr); }
+@media (max-width:900px){ .grid-3,.grid-4{ grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){ .grid-2,.grid-3,.grid-4{ grid-template-columns:1fr;} }
+
+.card{ display:block; border:1px solid var(--line); border-radius:var(--radius); padding:20px; text-decoration:none; color:var(--ink); background:var(--surface); box-shadow:var(--shadow); transition:box-shadow .14s, transform .14s, border-color .14s; position:relative; }
+.card:hover{ box-shadow:var(--shadow-hover); transform:translateY(-2px); border-color:var(--line-strong); color:var(--ink); }
+.card-title{ font-family:var(--display); text-transform:uppercase; font-weight:600; font-size:17px; margin-bottom:7px; color:var(--navy); letter-spacing:.01em; }
+.card:hover .card-title{ color:var(--red); }
+.card-desc{ font-size:14px; color:var(--muted); margin-bottom:10px; }
+.card-meta{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--teal); font-weight:700; }
+.card-row{ display:flex; align-items:center; gap:12px; }
+
+/* Avatar */
+.avatar{ width:44px; height:44px; border-radius:50%; background:var(--navy); border:none; flex:none; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#fff; font-family:var(--display); }
+.avatar-lg{ width:60px; height:60px; font-size:18px; }
+
+/* Badge / pill */
+.badge{ display:inline-block; padding:4px 11px; border-radius:20px; background:var(--panel-2); color:var(--navy); font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.badge-outline{ background:transparent; border:1px solid var(--line-strong); }
+
+/* Tiles (audience signposting) */
+.tile{ border:1px solid var(--line); border-radius:var(--radius); padding:24px; text-decoration:none; color:var(--ink); display:block; background:var(--surface); box-shadow:var(--shadow); border-top:4px solid var(--teal); transition:box-shadow .14s, transform .14s; }
+.tile:hover{ box-shadow:var(--shadow-hover); transform:translateY(-2px); color:var(--ink); }
+.tile:nth-child(2){ border-top-color:var(--burnt); }
+.tile:nth-child(3){ border-top-color:var(--navy); }
+.tile .tile-icon{ width:40px; height:40px; border-radius:8px; background:var(--panel); display:flex; align-items:center; justify-content:center; margin-bottom:12px; font-size:17px; color:var(--navy); }
+.tile .tile-title{ font-family:var(--display); text-transform:uppercase; font-weight:600; font-size:18px; margin-bottom:8px; color:var(--navy); }
+.tile .tile-cta{ font-size:13.5px; font-weight:700; margin-top:12px; display:inline-block; color:var(--red); }
+
+/* Panels (app-style card with header row) */
+.panel{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:22px; overflow:hidden; }
+.panel-header{ display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--navy); }
+.panel-header h3{ margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:#fff; font-weight:600; font-family:var(--display); }
+.panel-header a{ font-size:12.5px; font-weight:700; text-decoration:none; color:var(--teal-light); }
+.panel-header a:hover{ color:#fff; }
+.panel-body{ padding:20px; }
+.panel-body-flush{ padding:0; }
+
+/* Annotation callouts (requirement traceability) — hidden by default, shown via toggle */
+.annot{ display:none; margin:12px 0 4px; padding:10px 14px; background:#FFF8E6; border:1px dashed var(--burnt); border-left:4px solid var(--burnt); border-radius:var(--radius-sm); font-size:12.5px; }
+body.annot-visible .annot{ display:block; }
+.annot-tag{ display:inline-block; background:var(--navy); color:#fff; font-weight:700; font-size:10px; letter-spacing:.05em; padding:3px 8px; border-radius:3px; margin-bottom:5px; font-family:var(--body); }
+.annot p{ margin:4px 0 0; color:#6B5518; font-style:italic; font-size:12.5px; }
+
+/* Annotation toggle switch */
+.annot-toggle{ display:inline-flex; align-items:center; gap:8px; margin-right:18px; cursor:pointer; user-select:none; font-size:12.5px; color:#C3CDDB; }
+.annot-toggle input{ appearance:none; width:32px; height:18px; border-radius:20px; background:#3A4A61; position:relative; margin:0; cursor:pointer; outline-offset:2px; flex:none; }
+.annot-toggle input::after{ content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .15s; }
+.annot-toggle input:checked{ background:var(--teal); }
+.annot-toggle input:checked::after{ transform:translateX(14px); }
+.annot-toggle span{ white-space:nowrap; }
+
+/* Forms */
+label{ display:block; font-size:13.5px; font-weight:700; margin-bottom:6px; color:var(--navy); }
+input, select, textarea{
+  width:100%; padding:11px 13px; border:1px solid var(--line-strong); border-radius:var(--radius-sm);
+  font-family:inherit; font-size:15px; background:var(--surface); color:var(--ink);
+}
+input:focus, select:focus, textarea:focus{ outline:2px solid var(--focus); outline-offset:1px; border-color:var(--navy); }
+.field{ margin-bottom:18px; }
+.inline-form{ display:flex; gap:8px; }
+.inline-form input{ flex:1; }
+fieldset{ border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin:0 0 18px; }
+legend{ font-weight:700; font-size:13.5px; padding:0 6px; color:var(--navy); font-family:var(--display); text-transform:uppercase; letter-spacing:.03em; }
+.finder{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); border-top:4px solid var(--red); }
+.finder h3{ color:var(--navy); }
+.finder-row{ display:flex; gap:12px; align-items:end; flex-wrap:wrap; }
+.finder-row .field{ flex:1; min-width:200px; margin-bottom:0; }
+
+/* Filter bar */
+.filter-bar{ display:flex; gap:12px; flex-wrap:wrap; align-items:end; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); margin-bottom:22px; box-shadow:var(--shadow); }
+.filter-bar .field{ margin-bottom:0; min-width:160px; }
+.filter-chip{ display:inline-block; padding:8px 16px; border:1px solid var(--line-strong); border-radius:20px; font-size:13.5px; cursor:pointer; background:var(--surface); margin:0 6px 6px 0; color:var(--navy); font-weight:600; }
+.filter-chip:hover{ border-color:var(--navy); }
+.filter-chip.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+.result-count{ font-size:13.5px; color:var(--muted); margin-bottom:16px; }
+.empty-state{ padding:44px; text-align:center; color:var(--muted); border:1px dashed var(--line-strong); border-radius:var(--radius); background:var(--surface); }
+
+/* FAQ accordion */
+details.faq{ border:1px solid var(--line); border-radius:var(--radius); margin-bottom:10px; padding:0; background:var(--surface); box-shadow:var(--shadow); overflow:hidden; }
+details.faq summary{ cursor:pointer; padding:16px 18px; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:12px; color:var(--navy); }
+details.faq summary::-webkit-details-marker{ display:none; }
+details.faq summary::after{ content:"+"; font-weight:700; color:var(--red); font-size:20px; line-height:1; }
+details.faq[open] summary{ border-bottom:1px solid var(--line); }
+details.faq[open] summary::after{ content:"\2212"; }
+details.faq .faq-body{ padding:16px 18px; color:var(--ink); }
+
+/* Two-column with sidebar */
+.two-col{ display:grid; grid-template-columns:2fr 1fr; gap:34px; align-items:start; }
+@media (max-width:800px){ .two-col{ grid-template-columns:1fr; } }
+.sidebar-box{ border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:18px; background:var(--surface); box-shadow:var(--shadow); }
+.sidebar-box h3{ margin-top:0; text-transform:uppercase; font-size:12px; letter-spacing:.09em; color:var(--teal); font-family:var(--display); }
+.sidebar-cta{ border:none; padding:22px; border-radius:var(--radius); text-align:center; background:var(--navy); color:#fff; }
+.sidebar-cta p{ color:#D6DEEA; }
+.sidebar-cta strong{ color:#fff; }
+
+/* Testimonial */
+.testimonial{ border-left:4px solid var(--red); padding:14px 20px; font-family:var(--serif); font-style:italic; font-size:18px; color:var(--navy); background:var(--panel); border-radius:0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* Stat strip */
+.stat-strip{ display:flex; gap:18px; flex-wrap:wrap; padding:6px 0 22px; }
+.stat{ min-width:150px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow); border-bottom:3px solid var(--teal); }
+.stat .num{ font-size:32px; font-weight:700; font-family:var(--display); color:var(--navy); line-height:1; }
+.stat .label{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+
+/* Store finder (Our Offices) */
+.store-finder{ display:grid; grid-template-columns:400px 1fr; gap:22px; margin-bottom:34px; align-items:start; }
+.store-list{ border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); overflow:hidden; max-height:640px; display:flex; flex-direction:column; }
+.store-list-head{ padding:16px 20px; border-bottom:1px solid var(--line); font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:#fff; background:var(--navy); font-family:var(--display); }
+#store-items{ overflow-y:auto; }
+.store-item{ display:flex; align-items:flex-start; gap:14px; padding:18px 20px; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink); transition:background .12s; }
+.store-item:last-child{ border-bottom:none; }
+.store-item:hover, .store-item.active{ background:var(--panel); }
+.store-num{ flex:none; width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:2px; font-family:var(--display); }
+.store-item.active .store-num{ background:var(--red); }
+.store-info{ display:flex; flex-direction:column; gap:3px; flex:1; }
+.store-name{ font-weight:700; font-size:16px; color:var(--navy); font-family:var(--display); text-transform:uppercase; letter-spacing:.01em; }
+.store-item:hover .store-name{ color:var(--red); }
+.store-addr{ font-size:13.5px; color:var(--muted); }
+.store-hours{ font-size:12.5px; color:var(--muted); }
+.store-go{ align-self:center; color:var(--red); font-size:18px; }
+.store-map{ position:relative; }
+.store-map-canvas{ position:relative; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#dfe7ea; box-shadow:var(--shadow); aspect-ratio:4 / 5; max-height:640px; }
+.uk-map{ display:block; width:100%; height:100%; }
+#map-pins{ position:absolute; inset:0; }
+.map-pin{ position:absolute; transform:translate(-50%,-50%); width:28px; height:28px; border-radius:50% 50% 50% 0; background:var(--navy); color:#fff; border:2px solid #fff; font-weight:700; font-size:12px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; padding:0; transition:transform .1s; font-family:var(--display); }
+.map-pin.active{ transform:translate(-50%,-50%) scale(1.28); z-index:5; background:var(--red); }
+.store-map-note{ position:absolute; bottom:8px; left:10px; font-size:11px; color:#5a6a62; background:rgba(255,255,255,.78); padding:2px 7px; border-radius:3px; }
+@media (max-width:800px){
+  .store-finder{ grid-template-columns:1fr; }
+  .store-map-canvas{ aspect-ratio:1 / 1; max-height:440px; }
+  .store-list{ max-height:none; }
+}
+
+/* Utility pages */
+.stub-content{ max-width:760px; }
+
+/* Site search */
+.search-box{ display:flex; gap:8px; margin-bottom:22px; }
+.search-box input{ flex:1; }
+
+/* Footer */
+.site-footer{ background:var(--navy); color:#C3CDDB; margin-top:24px; padding:44px 0 0; border-top:5px solid var(--red); }
+.footer-grid{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:30px; padding-bottom:28px; }
+@media (max-width:800px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:520px){ .footer-grid{ grid-template-columns:1fr; } }
+.footer-logo{ font-family:var(--display); font-weight:700; font-size:22px; color:#fff; margin-bottom:10px; text-transform:uppercase; display:inline-flex; align-items:center; gap:9px; }
+.footer-logo::before{ content:"T"; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; background:var(--red); color:#fff; border-radius:3px; font-size:20px; }
+.footer-logo span{ display:block; font-family:var(--body); font-weight:600; font-size:9.5px; letter-spacing:.22em; color:#8FA0B5; margin-top:-2px; }
+.site-footer h3{ color:#fff; font-size:13px; text-transform:uppercase; letter-spacing:.08em; font-family:var(--display); font-weight:600; }
+.footer-list a{ color:#C3CDDB; text-decoration:none; font-size:13.5px; line-height:2.05; }
+.footer-list a:hover{ color:#fff; }
+.site-footer .muted{ color:#8FA0B5; }
+.footer-sign a{ color:#C3CDDB; font-size:13.5px; }
+.newsletter-form label{ color:#E4EAF1; }
+.footer-legal{ border-top:1px solid #24384F; padding:16px 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#8FA0B5; }
+.footer-legal-links a{ color:#8FA0B5; margin-left:14px; text-decoration:none; }
+.footer-legal-links a:hover{ color:#fff; }
+
+/* Accessibility — visible keyboard focus (WCAG) */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible{ outline:3px solid var(--teal); outline-offset:2px; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:860px){
+  .nav-toggle{ display:flex; }
+  .main-nav{
+    display:none;
+    position:fixed; inset:0 0 0 auto; width:min(320px,82vw); height:100vh;
+    background:var(--surface); box-shadow:-8px 0 28px rgba(6,24,46,.22);
+    padding:84px 20px 20px; z-index:60; overflow-y:auto;
+  }
+  .main-nav.open{ display:block; }
+  .main-nav > ul{ flex-direction:column; gap:2px; }
+  .main-nav a{ padding:13px 12px; font-size:16px; }
+  .nav-item-row{ justify-content:space-between; }
+  .dropdown-toggle{ display:flex; align-items:center; justify-content:center; width:36px; height:36px; font-size:13px; color:var(--navy); }
+  .dropdown{ display:none; padding-left:14px; border-left:2px solid var(--line); margin:2px 0 6px 10px; }
+  .dropdown-inner{ list-style:none; margin:0; padding:0; background:none; border:none; box-shadow:none; }
+  .main-nav li.has-dropdown.open .dropdown{ display:block; }
+  .dropdown li a{ display:block; padding:10px 8px; font-size:14.5px; color:var(--navy); text-decoration:none; }
+  .nav-scrim{ display:none; position:fixed; inset:0; background:rgba(6,24,46,.45); z-index:50; }
+  .nav-scrim.open{ display:block; }
+  .header-inner{ padding:13px 16px; gap:10px; }
+  .logo{ font-size:18px; }
+  .logo::before{ width:26px; height:26px; font-size:17px; }
+  .header-actions{ gap:8px; }
+  .icon-link{ width:36px; height:36px; }
+  .utility-inner{ padding:8px 16px; font-size:11.5px; }
+  .utility-left a, .utility-right a{ margin-right:10px; }
+  .annot-toggle span{ display:none; }
+  .annot-toggle{ margin-right:10px; }
+  .header-actions .btn-sm{ display:none; }
+}
+@media (max-width:400px){
+  .utility-left{ display:none; }
+  .logo span{ display:none; }
+  .header-actions{ gap:6px; }
+  .icon-link{ width:34px; height:34px; }
+  .nav-toggle{ width:36px; height:36px; }
+}
+@media (max-width:640px){
+  body{ font-size:15.5px; }
+  h1{ font-size:32px; }
+  .hero{ padding:40px 0; }
+  .hero h1{ font-size:34px; }
+  .page-head h1{ font-size:28px; }
+  .wrap{ padding:0 16px; }
+  .section{ padding:26px 0; }
+  .finder-row{ flex-direction:column; align-items:stretch; }
+  .finder-row .field{ min-width:0; }
+  .stat-strip{ gap:12px; }
+  .stat{ min-width:120px; padding:14px 16px; }
+  .footer-legal{ flex-direction:column; align-items:flex-start; }
+  .footer-legal-links a{ margin-left:0; margin-right:14px; }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="wrap utility-inner">
+    <div class="utility-left">
+      <a href="existing-clients.html">Existing clients</a>
+      <a href="client-portal.html">Client portal</a>
+    </div>
+    <div class="utility-right">
+      <label class="annot-toggle">
+        <input type="checkbox" id="annot-toggle-input" onchange="wfAnnotSet(this.checked)">
+        <span>Show requirement notes</span>
+      </label>
+      <a href="https://www.thompsonstradeunion.law/" target="_blank" rel="noopener">Thompsons Trade Union Law &#8599;</a>
+      <span class="phone">0800 0 224 224</span>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html">THOMPSONS<span>solicitors</span></a>
+    <div class="nav-scrim" id="nav-scrim" onclick="wfNavClose()"></div>
+    <nav class="main-nav" id="main-nav">
+      <ul><li class="active has-dropdown">
+              <div class="nav-item-row">
+                <a href="services.html" onclick="wfNavClose()">Services</a>
+                <button type="button" class="dropdown-toggle" aria-label="Show Services submenu" onclick="wfDropdownToggle(this)">&#9662;</button>
+              </div>
+              <div class="dropdown">
+              <ul class="dropdown-inner">
+              <li>
+              <a href="svc-pi.html" onclick="wfNavClose()">Personal Injury Claims</a>
+              </li>
+              <li>
+              <a href="svc-serious.html" onclick="wfNavClose()">Serious Injury Claims</a>
+              </li>
+              <li>
+              <a href="svc-mednegl.html" onclick="wfNavClose()">Medical Negligence Claims</a>
+              </li>
+              <li>
+              <a href="svc-asbestos.html" onclick="wfNavClose()">Asbestos Disease Claims</a>
+              </li>
+              <li>
+              <a href="svc-work.html" onclick="wfNavClose()">Accident at Work Claims</a>
+              </li>
+              <li>
+              <a href="svc-rta.html" onclick="wfNavClose()">Road Traffic Accident Claims</a>
+              </li>
+              <li>
+              <a href="svc-indisease.html" onclick="wfNavClose()">Industrial Disease Claims</a>
+              </li>
+              <li>
+              <a href="svc-settlement.html" onclick="wfNavClose()">Settlement Agreements</a>
+              </li>
+              <li>
+              <a href="svc-more.html" onclick="wfNavClose()">More Legal Services</a>
+              </li>
+              </ul>
+              </div>
+            </li><li class="has-dropdown">
+              <div class="nav-item-row">
+                <a href="support.html" onclick="wfNavClose()">Support &amp; Advice</a>
+                <button type="button" class="dropdown-toggle" aria-label="Show Support &amp; Advice submenu" onclick="wfDropdownToggle(this)">&#9662;</button>
+              </div>
+              <div class="dropdown">
+              <ul class="dropdown-inner">
+              <li>
+              <a href="sup-how.html" onclick="wfNavClose()">How to Make a Claim</a>
+              </li>
+              <li>
+              <a href="sup-guides.html" onclick="wfNavClose()">Legal Guides</a>
+              </li>
+              <li>
+              <a href="sup-faqs.html" onclick="wfNavClose()">FAQs</a>
+              </li>
+              <li>
+              <a href="sup-clients.html" onclick="wfNavClose()">Client Stories</a>
+              </li>
+              <li>
+              <a href="sup-charities.html" onclick="wfNavClose()">Charities and Support Groups</a>
+              </li>
+              </ul>
+              </div>
+            </li><li class="has-dropdown">
+              <div class="nav-item-row">
+                <a href="about.html" onclick="wfNavClose()">About</a>
+                <button type="button" class="dropdown-toggle" aria-label="Show About submenu" onclick="wfDropdownToggle(this)">&#9662;</button>
+              </div>
+              <div class="dropdown">
+              <ul class="dropdown-inner">
+              <li>
+              <a href="about-thompsons.html" onclick="wfNavClose()">About Thompsons</a>
+              </li>
+              <li>
+              <a href="about-pledge.html" onclick="wfNavClose()">Our Pledge</a>
+              </li>
+              <li>
+              <a href="about-people.html" onclick="wfNavClose()">Our People</a>
+              </li>
+              <li>
+              <a href="about-offices.html" onclick="wfNavClose()">Our Offices</a>
+              </li>
+              <li>
+              <a href="about-careers.html" onclick="wfNavClose()">Careers</a>
+              </li>
+              <li>
+              <a href="about-governance.html" onclick="wfNavClose()">Governance and Regulation</a>
+              </li>
+              <li>
+              <a href="about-awards.html" onclick="wfNavClose()">Awards & Accreditations</a>
+              </li>
+              </ul>
+              </div>
+            </li><li class="has-dropdown">
+              <div class="nav-item-row">
+                <a href="news.html" onclick="wfNavClose()">News &amp; Insight</a>
+                <button type="button" class="dropdown-toggle" aria-label="Show News &amp; Insight submenu" onclick="wfDropdownToggle(this)">&#9662;</button>
+              </div>
+              <div class="dropdown">
+              <ul class="dropdown-inner">
+              <li>
+              <a href="news-releases.html" onclick="wfNavClose()">News Releases</a>
+              </li>
+              <li>
+              <a href="news-campaigns.html" onclick="wfNavClose()">Campaigns</a>
+              </li>
+              <li>
+              <a href="news-commentary.html" onclick="wfNavClose()">Commentary</a>
+              </li>
+              <li>
+              <a href="news-newsletters.html" onclick="wfNavClose()">Newsletters</a>
+              </li>
+              <li>
+              <a href="news-press.html" onclick="wfNavClose()">Our Press Office</a>
+              </li>
+              </ul>
+              </div>
+            </li><li class="has-dropdown">
+              <div class="nav-item-row">
+                <a href="existing-clients.html" onclick="wfNavClose()">Existing Clients</a>
+                <button type="button" class="dropdown-toggle" aria-label="Show Existing Clients submenu" onclick="wfDropdownToggle(this)">&#9662;</button>
+              </div>
+              <div class="dropdown"><ul class="dropdown-inner"><li><a href="client-portal.html" onclick="wfNavClose()">Client Portal</a></li><li><a href="existing-client-faqs.html" onclick="wfNavClose()">Existing Client FAQs</a></li></ul></div>
+            </li></ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="search.html" aria-label="Search">&#128269;</a>
+      <a class="btn btn-primary btn-sm" href="start-claim.html">Start a claim</a>
+      <button class="nav-toggle" id="nav-toggle-btn" aria-label="Open menu" aria-expanded="false" onclick="wfNavToggle()">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb">
+    <a href="index.html">Home</a> <span class="sep">&rsaquo;</span> <a href="services.html">Services</a> <span class="sep">&rsaquo;</span> <a href="svc-asbestos.html">Asbestos Disease Claims</a> <span class="sep">&rsaquo;</span> <span class="crumb-current">Mesothelioma Claims</span>
+    </nav>
+  </div>
+  <div class="wrap">
+  <div class="two-col">
+  <div>
+  <section class="section ">
+  <h2>Mesothelioma Claims</h2>
+  <p class="lead">If you have experienced mesothelioma claims, our specialist solicitors can help you understand your options and pursue the compensation you are entitled to.</p>
+  </section>
+  <section class="section ">
+  <h2>How your claim works</h2>
+      <div class="grid grid-4">
+        <div class="card"><div class="card-title">1. Free consultation</div><div class="card-desc">Tell us what happened, in your own time, with no obligation.</div></div>
+        <div class="card"><div class="card-title">2. We investigate</div><div class="card-desc">We gather evidence and assess who is responsible.</div></div>
+        <div class="card"><div class="card-title">3. We negotiate</div><div class="card-desc">We handle correspondence, interim payments and rehabilitation.</div></div>
+        <div class="card"><div class="card-title">4. Claim resolved</div><div class="card-desc">Most claims settle without going to court.</div></div>
+      </div>
+      <div class="annot"><span class="annot-tag">CNT-004</span><p>Standardised how to make a claim content template, applied consistently across every claim page.</p></div>
+    </section>
+    <section class="section section-tight">
+    <p class="testimonial">"Thompsons explained everything clearly and never made me feel rushed. I always knew what was happening with my case."</p>
+    <div class="annot">
+    <span class="annot-tag">CMP-002</span>
+    <p>Testimonials component, reusable and visible across all parts of the site.</p>
+    </div>
+    </section>
+    </div>
+    <div>
+      <div class="sidebar-box">
+        <h3>Start your mesothelioma claim</h3>
+        <p>Speak to our team today, free and confidential.</p>
+        <a class="btn btn-primary" href="start-claim.html" >Start your claim</a>
+        <p style="margin-top:10px"><strong>Or call:</strong><br>0800 0 224 224</p>
+      </div>
+      <div class="sidebar-box">
+        <h3>Related guides</h3>
+        <ul class="footer-list">
+          <li><a href="sup-guides.html">Browse legal guides &rarr;</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-box">
+        <h3>Asbestos Disease Claims</h3>
+        <p>Part of our asbestos disease claims service.</p>
+        <a href="svc-asbestos.html">Back to Asbestos Disease Claims &rarr;</a>
+      </div>
+    </div></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo footer-logo">THOMPSONS<span>solicitors</span></div>
+      <p class="muted">The UK's most experienced trade union and personal injury law firm.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); window.location='thank-you.html?from=newsletter';">
+        <label for="nl-email">Sign up for our newsletter</label>
+        <div class="inline-form">
+          <input id="nl-email" type="email" placeholder="Email address" required>
+          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+        </div>
+      </form>
+      <div class="annot"><span class="annot-tag">FTR-002</span><p>Newsletter sign-up embedded in the footer of every page (competitor review addition).</p></div>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul class="footer-list">
+        <li><a href="svc-pi.html">Personal Injury</a></li>
+        <li><a href="svc-mednegl.html">Medical Negligence</a></li>
+        <li><a href="svc-asbestos.html">Asbestos Disease</a></li>
+        <li><a href="svc-work.html">Accident at Work</a></li>
+        <li><a href="services.html">All services &rarr;</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Support &amp; Advice</h3>
+      <ul class="footer-list">
+        <li><a href="sup-how.html">How to make a claim</a></li>
+        <li><a href="sup-guides.html">Legal guides</a></li>
+        <li><a href="sup-faqs.html">FAQs</a></li>
+        <li><a href="sup-clients.html">Client stories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>About</h3>
+      <ul class="footer-list">
+        <li><a href="about-thompsons.html">About Thompsons</a></li>
+        <li><a href="about-people.html">Our people</a></li>
+        <li><a href="about-offices.html">Our offices</a></li>
+        <li><a href="about-careers.html">Careers</a></li>
+      </ul>
+      <div class="footer-sign">
+        <a href="#" title="BSL video">Sign Video &#9997;</a>
+        <div class="annot"><span class="annot-tag">FTR-003</span><p>British Sign Language video explainer linked from the footer (competitor review addition).</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <span>&copy; Thompsons Solicitors — wireframe for review only</span>
+    <span class="footer-legal-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="wf-sitemap.html">Site map</a>
+      <a href="slavery-statement.html">Slavery &amp; trafficking statement</a>
+      <a href="environmental-policy.html">Environmental policy</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// Thompsons wireframe — shared behaviours
+function wfGo(selectId){
+  var el = document.getElementById(selectId);
+  if(el && el.value){ window.location.href = el.value; }
+}
+function wfNavToggle(){
+  var nav = document.getElementById('main-nav');
+  var scrim = document.getElementById('nav-scrim');
+  var open = nav.classList.toggle('open');
+  scrim.classList.toggle('open', open);
+  document.getElementById('nav-toggle-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function wfNavClose(){
+  document.getElementById('main-nav').classList.remove('open');
+  document.getElementById('nav-scrim').classList.remove('open');
+  document.querySelectorAll('.main-nav li.has-dropdown.open').forEach(function(li){ li.classList.remove('open'); });
+}
+// Mobile submenu expand (desktop relies on CSS :hover instead)
+function wfDropdownToggle(btn){
+  var li = btn.closest('li');
+  var isMobile = window.matchMedia('(max-width: 860px)').matches;
+  if(!isMobile) return; // desktop uses hover, let the link navigate normally
+  li.classList.toggle('open');
+}
+
+// ---- Annotation visibility toggle (persists across pages via localStorage) ----
+var WF_ANNOT_KEY = 'wf-show-annotations';
+function wfAnnotApply(show){
+  document.body.classList.toggle('annot-visible', show);
+  var input = document.getElementById('annot-toggle-input');
+  if(input) input.checked = show;
+}
+function wfAnnotSet(show){
+  try { localStorage.setItem(WF_ANNOT_KEY, show ? '1' : '0'); } catch(e){}
+  wfAnnotApply(show);
+}
+(function wfAnnotInit(){
+  var stored = null;
+  try { stored = localStorage.getItem(WF_ANNOT_KEY); } catch(e){}
+  var show = stored === '1'; // default off (anything other than '1' is off)
+  wfAnnotApply(show);
+})();
+
+</script>
+
+</body>
+</html>
