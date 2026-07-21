@@ -316,6 +316,34 @@ details.faq .faq-body{ padding:16px 18px; color:var(--ink); }
 /* Utility pages */
 .stub-content{ max-width:760px; }
 
+/* USP strip (under hero) */
+.usp-strip{ background:var(--surface); border-bottom:1px solid var(--line); }
+.usp-inner{ display:flex; gap:8px 28px; flex-wrap:wrap; padding:14px 24px; justify-content:space-between; }
+.usp{ font-size:14px; font-weight:600; color:var(--navy); display:inline-flex; align-items:center; gap:8px; }
+.usp-icon{ color:var(--teal); font-weight:700; }
+@media (max-width:640px){ .usp-inner{ flex-direction:column; gap:6px; } }
+
+/* Recent results cards */
+.result-card{ border:1px solid var(--line); border-radius:var(--radius); padding:18px; background:var(--surface); border-top:4px solid var(--teal); }
+.result-amount{ font-family:var(--display); font-size:30px; font-weight:700; color:var(--navy); line-height:1.1; }
+.result-desc{ font-size:14px; color:var(--ink); margin:8px 0; }
+.result-meta{ font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); font-weight:700; }
+
+/* Claim steps (Start my claim triage flow) */
+.claim-steps{ max-width:820px; }
+.step-indicator{ display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+.step-dot{ position:relative; width:34px; height:34px; border-radius:50%; background:var(--panel-2); color:var(--muted); font-weight:700; display:flex; align-items:center; justify-content:center; font-family:var(--display); flex:none; }
+.step-dot.active{ background:var(--red); color:#fff; }
+.step-dot .step-label{ position:absolute; top:38px; left:50%; transform:translateX(-50%); font-family:var(--body); font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.step-dot.active .step-label{ color:var(--navy); }
+.step-line{ flex:1; height:2px; background:var(--line); max-width:120px; }
+.claim-step{ margin-top:34px; }
+.triage-note{ margin-top:14px; padding:12px 16px; background:var(--panel); border-left:4px solid var(--teal); border-radius:0 var(--radius-sm) var(--radius-sm) 0; font-size:14.5px; }
+
+/* Dropdown group labels */
+.dropdown-group{ font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700; padding:10px 12px 4px; font-family:var(--body); }
+.dropdown-group:not(:first-child){ border-top:1px solid var(--line); margin-top:6px; }
+
 /* Site search */
 .search-box{ display:flex; gap:8px; margin-bottom:22px; }
 .search-box input{ flex:1; }
@@ -410,6 +438,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <div class="utility-left">
       <a href="existing-clients.html">Existing clients</a>
       <a href="client-portal.html">Client portal</a>
+      <a href="about-offices.html">Find an office</a>
     </div>
     <div class="utility-right">
       <label class="annot-toggle">
@@ -434,23 +463,25 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
               </div>
               <div class="dropdown">
               <ul class="dropdown-inner">
+              <li class="dropdown-group">Most common</li>
               <li>
               <a href="svc-pi.html" onclick="wfNavClose()">Personal Injury Claims</a>
               </li>
               <li>
-              <a href="svc-serious.html" onclick="wfNavClose()">Serious Injury Claims</a>
-              </li>
-              <li>
               <a href="svc-mednegl.html" onclick="wfNavClose()">Medical Negligence Claims</a>
-              </li>
-              <li>
-              <a href="svc-asbestos.html" onclick="wfNavClose()">Asbestos Disease Claims</a>
               </li>
               <li>
               <a href="svc-work.html" onclick="wfNavClose()">Accident at Work Claims</a>
               </li>
               <li>
               <a href="svc-rta.html" onclick="wfNavClose()">Road Traffic Accident Claims</a>
+              </li>
+              <li class="dropdown-group">Specialist services</li>
+              <li>
+              <a href="svc-serious.html" onclick="wfNavClose()">Serious Injury Claims</a>
+              </li>
+              <li>
+              <a href="svc-asbestos.html" onclick="wfNavClose()">Asbestos Disease Claims</a>
               </li>
               <li>
               <a href="svc-indisease.html" onclick="wfNavClose()">Industrial Disease Claims</a>
@@ -551,7 +582,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     </nav>
     <div class="header-actions">
       <a class="icon-link" href="search.html" aria-label="Search">&#128269;</a>
-      <a class="btn btn-primary btn-sm" href="start-claim.html">Start a claim</a>
+      <a class="btn btn-primary btn-sm" href="start-claim.html">Start my claim</a>
       <button class="nav-toggle" id="nav-toggle-btn" aria-label="Open menu" aria-expanded="false" onclick="wfNavToggle()">&#9776;</button>
     </div>
   </div>
@@ -563,107 +594,156 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   </div>
   
     <div class="wrap">
-      <section class="section "><h2>Start a claim</h2><p class="lead">However your injury or illness happened, we will listen, explain your options clearly, and handle your claim with care.</p>
-    <div class="finder">
-      <h3>What happened to you?</h3>
-      <p>Choose the option closest to your situation and we'll take you straight to the right team.</p>
-      <div class="finder-row">
-        <div class="field">
-          <label for="sc-finder">Claim type</label>
-          <select id="sc-finder">
-            <option value="">Choose a claim type&hellip;</option>
-            <option value="svc-pi-child.html">Child Accident Claims</option>
-            <option value="svc-pi-public.html">Accidents in Public Places Claims</option>
-            <option value="svc-pi-slips.html">Slips, Trips and Falls Claims</option>
-            <option value="svc-pi-foreign.html">Foreign Accident Claims</option>
-            <option value="svc-pi-team.html">Meet the Personal Injury Team</option>
-            <option value="svc-serious-spinal.html">Spinal Cord Injury Claims</option>
-            <option value="svc-serious-brain.html">Brain Injury Claims</option>
-            <option value="svc-serious-amputation.html">Amputation Claims</option>
-            <option value="svc-serious-burns.html">Serious Burn Injury Claims</option>
-            <option value="svc-serious-fatal.html">Fatal Accident Claims</option>
-            <option value="svc-serious-cauda.html">Cauda Equina Syndrome Claims</option>
-            <option value="svc-serious-team.html">Meet the Serious Injury Team</option>
-            <option value="svc-mn-cerebral.html">Cerebral Palsy Claims</option>
-            <option value="svc-mn-birth.html">Birth Injury Claims</option>
-            <option value="svc-mn-operation.html">Operation Claims</option>
-            <option value="svc-mn-misdiag.html">Misdiagnosis Claims</option>
-            <option value="svc-mn-scaphoid.html">Scaphoid Fracture Claims</option>
-            <option value="svc-mn-hospital.html">Hospital Negligence Claims</option>
-            <option value="svc-mn-product.html">Product Liability Claims</option>
-            <option value="svc-mn-doctor.html">Doctor Negligence Claims</option>
-            <option value="svc-mn-vaginalmesh.html">Vaginal Mesh Claims</option>
-            <option value="svc-mn-ortho.html">Orthopaedic Claims</option>
-            <option value="svc-mn-rectalmesh.html">Rectal Mesh Claims</option>
-            <option value="svc-mn-tear.html">Childbirth Tear Claims</option>
-            <option value="svc-mn-cancer.html">Cancer Misdiagnosis Claims</option>
-            <option value="svc-mn-sepsis.html">Sepsis Claims</option>
-            <option value="svc-mn-team.html">Meet the Medical Negligence Team</option>
-            <option value="svc-asb-meso.html">Mesothelioma Claims</option>
-            <option value="svc-asb-pleural.html">Pleural Thickening Claims</option>
-            <option value="svc-asb-lung.html">Lung Cancer Claims</option>
-            <option value="svc-asb-asbestosis.html">Asbestosis Claims</option>
-            <option value="svc-asb-team.html">Meet the Asbestos Disease Team</option>
-            <option value="svc-work-slips.html">Slips, Trips and Falls at Work Claims</option>
-            <option value="svc-work-manual.html">Manual Handling Injury Claims</option>
-            <option value="svc-work-crush.html">Crush Injury Claims</option>
-            <option value="svc-work-military.html">Military Injury Claims</option>
-            <option value="svc-work-cold.html">Cold Injury Claims</option>
-            <option value="svc-work-back.html">Back Injury at Work Claims</option>
-            <option value="svc-work-assault.html">Workplace Assault Claims</option>
-            <option value="svc-work-strain.html">Strain Injury Claims</option>
-            <option value="svc-work-farm.html">Farm Accident and Injury Claims</option>
-            <option value="svc-work-forklift.html">Forklift Accident Claims</option>
-            <option value="svc-work-construction.html">Construction Accident Claims</option>
-            <option value="svc-work-factory.html">Factory Accident Claims</option>
-            <option value="svc-work-team.html">Meet the Accident at Work Team</option>
-            <option value="svc-rta-pedestrian.html">Pedestrian Accident Claims</option>
-            <option value="svc-rta-motorcycle.html">Motorcycle Accident Claims</option>
-            <option value="svc-rta-cycling.html">Cycling Accident Claims</option>
-            <option value="svc-rta-car.html">Car Accident Claims</option>
-            <option value="svc-rta-fatal.html">Fatal Road Traffic Accident Claims</option>
-            <option value="svc-ind-respiratory.html">Respiratory and Lung Disease Claims</option>
-            <option value="svc-ind-skin.html">Skin Disease Claims</option>
-            <option value="svc-ind-vibration.html">Vibration Injury Claims</option>
-            <option value="svc-ind-cancer.html">Occupational Cancer Claims</option>
-            <option value="svc-ind-silicosis.html">Silicosis Claims</option>
-            <option value="svc-settlement-large.html">Large-scale Settlement Agreements</option>
-            <option value="svc-more-poa.html">Power of Attorney Solicitors</option>
-            <option value="svc-more-cop.html">Court of Protection and Deputyship</option>
-            <option value="svc-more-wills.html">Wills and Probate Solicitors</option>
-            <option value="svc-more-crime.html">Criminal Law Services</option>
-            <option value="svc-more-conveyancing.html">Conveyancing</option>
-          </select>
-        </div>
-        <div class="field" style="flex:none;">
-          <button class="btn btn-primary" onclick="wfGo('sc-finder')">Go</button>
+      <section class="section "><h2>Start my claim</h2><p class="lead">Three quick steps. No jargon, no obligation, and nothing to pay up front on a No Win, No Fee claim.</p>
+    <div class="claim-steps">
+      <div class="step-indicator">
+        <span class="step-dot active" id="dot-1">1<span class="step-label">What happened</span></span>
+        <span class="step-line"></span>
+        <span class="step-dot" id="dot-2">2<span class="step-label">When it happened</span></span>
+        <span class="step-line"></span>
+        <span class="step-dot" id="dot-3">3<span class="step-label">Your callback</span></span>
+      </div>
+
+      <div class="finder claim-step" id="step-1">
+        <h3>Step 1 &mdash; What happened to you?</h3>
+        <p>Choose the option closest to your situation. This helps us put you through to the right specialist first time.</p>
+        <div class="finder-row">
+          <div class="field">
+            <label for="sc-finder">Type of claim</label>
+            <select id="sc-finder">
+              <option value="">Choose a claim type&hellip;</option>
+              <option value="svc-pi-child.html">Child Accident Claims</option>
+              <option value="svc-pi-public.html">Accidents in Public Places Claims</option>
+              <option value="svc-pi-slips.html">Slips, Trips and Falls Claims</option>
+              <option value="svc-pi-foreign.html">Foreign Accident Claims</option>
+              <option value="svc-pi-team.html">Meet the Personal Injury Team</option>
+              <option value="svc-serious-spinal.html">Spinal Cord Injury Claims</option>
+              <option value="svc-serious-brain.html">Brain Injury Claims</option>
+              <option value="svc-serious-amputation.html">Amputation Claims</option>
+              <option value="svc-serious-burns.html">Serious Burn Injury Claims</option>
+              <option value="svc-serious-fatal.html">Fatal Accident Claims</option>
+              <option value="svc-serious-cauda.html">Cauda Equina Syndrome Claims</option>
+              <option value="svc-serious-team.html">Meet the Serious Injury Team</option>
+              <option value="svc-mn-cerebral.html">Cerebral Palsy Claims</option>
+              <option value="svc-mn-birth.html">Birth Injury Claims</option>
+              <option value="svc-mn-operation.html">Operation Claims</option>
+              <option value="svc-mn-misdiag.html">Misdiagnosis Claims</option>
+              <option value="svc-mn-scaphoid.html">Scaphoid Fracture Claims</option>
+              <option value="svc-mn-hospital.html">Hospital Negligence Claims</option>
+              <option value="svc-mn-product.html">Product Liability Claims</option>
+              <option value="svc-mn-doctor.html">Doctor Negligence Claims</option>
+              <option value="svc-mn-vaginalmesh.html">Vaginal Mesh Claims</option>
+              <option value="svc-mn-ortho.html">Orthopaedic Claims</option>
+              <option value="svc-mn-rectalmesh.html">Rectal Mesh Claims</option>
+              <option value="svc-mn-tear.html">Childbirth Tear Claims</option>
+              <option value="svc-mn-cancer.html">Cancer Misdiagnosis Claims</option>
+              <option value="svc-mn-sepsis.html">Sepsis Claims</option>
+              <option value="svc-mn-team.html">Meet the Medical Negligence Team</option>
+              <option value="svc-asb-meso.html">Mesothelioma Claims</option>
+              <option value="svc-asb-pleural.html">Pleural Thickening Claims</option>
+              <option value="svc-asb-lung.html">Lung Cancer Claims</option>
+              <option value="svc-asb-asbestosis.html">Asbestosis Claims</option>
+              <option value="svc-asb-team.html">Meet the Asbestos Disease Team</option>
+              <option value="svc-work-slips.html">Slips, Trips and Falls at Work Claims</option>
+              <option value="svc-work-manual.html">Manual Handling Injury Claims</option>
+              <option value="svc-work-crush.html">Crush Injury Claims</option>
+              <option value="svc-work-military.html">Military Injury Claims</option>
+              <option value="svc-work-cold.html">Cold Injury Claims</option>
+              <option value="svc-work-back.html">Back Injury at Work Claims</option>
+              <option value="svc-work-assault.html">Workplace Assault Claims</option>
+              <option value="svc-work-strain.html">Strain Injury Claims</option>
+              <option value="svc-work-farm.html">Farm Accident and Injury Claims</option>
+              <option value="svc-work-forklift.html">Forklift Accident Claims</option>
+              <option value="svc-work-construction.html">Construction Accident Claims</option>
+              <option value="svc-work-factory.html">Factory Accident Claims</option>
+              <option value="svc-work-team.html">Meet the Accident at Work Team</option>
+              <option value="svc-rta-pedestrian.html">Pedestrian Accident Claims</option>
+              <option value="svc-rta-motorcycle.html">Motorcycle Accident Claims</option>
+              <option value="svc-rta-cycling.html">Cycling Accident Claims</option>
+              <option value="svc-rta-car.html">Car Accident Claims</option>
+              <option value="svc-rta-fatal.html">Fatal Road Traffic Accident Claims</option>
+              <option value="svc-ind-respiratory.html">Respiratory and Lung Disease Claims</option>
+              <option value="svc-ind-skin.html">Skin Disease Claims</option>
+              <option value="svc-ind-vibration.html">Vibration Injury Claims</option>
+              <option value="svc-ind-cancer.html">Occupational Cancer Claims</option>
+              <option value="svc-ind-silicosis.html">Silicosis Claims</option>
+              <option value="svc-settlement-large.html">Large-scale Settlement Agreements</option>
+              <option value="svc-more-poa.html">Power of Attorney Solicitors</option>
+              <option value="svc-more-cop.html">Court of Protection and Deputyship</option>
+              <option value="svc-more-wills.html">Wills and Probate Solicitors</option>
+              <option value="svc-more-crime.html">Criminal Law Services</option>
+              <option value="svc-more-conveyancing.html">Conveyancing</option>
+            </select>
+          </div>
+          <div class="field" style="flex:none;">
+            <button class="btn btn-primary" onclick="claimStep(2)">Continue</button>
+          </div>
         </div>
       </div>
-      <div class="annot"><span class="annot-tag">FORM-003</span><p>Online callback/enquiry routing allowing the enquirer to select a preferred claim type, per Section 10 Enquiry.</p></div>
+
+      <div class="finder claim-step" id="step-2" style="display:none">
+        <h3>Step 2 &mdash; When did it happen?</h3>
+        <p>Most claims have a three-year time limit, but there are important exceptions &mdash; so don't rule yourself out.</p>
+        <div class="finder-row">
+          <div class="field">
+            <label for="sc-when">When did the injury or illness happen (or when did you become aware of it)?</label>
+            <select id="sc-when" onchange="claimWhenNote()">
+              <option value="">Choose one&hellip;</option>
+              <option value="recent">Within the last 3 years</option>
+              <option value="older">Longer ago than 3 years</option>
+              <option value="unsure">I'm not sure</option>
+            </select>
+          </div>
+          <div class="field" style="flex:none;">
+            <button class="btn btn-primary" onclick="claimStep(3)">Continue</button>
+          </div>
+        </div>
+        <p id="when-note" class="triage-note" style="display:none"></p>
+      </div>
+
+      <div class="finder claim-step" id="step-3" style="display:none">
+        <h3>Step 3 &mdash; When should we call you?</h3>
+        <p>A specialist will call you back for a free, no-obligation chat about where you stand.</p>
+        <form onsubmit="event.preventDefault(); window.location='thank-you.html?from=claim';">
+          <div class="grid grid-2">
+            <div class="field"><label for="cb-name">Full name</label><input id="cb-name" required></div>
+            <div class="field"><label for="cb-phone">Phone number</label><input id="cb-phone" type="tel" required></div>
+          </div>
+          <div class="field"><label for="cb-time">Best time to call</label>
+            <select id="cb-time">
+              <option>Morning (9am&ndash;12pm)</option>
+              <option>Afternoon (12pm&ndash;5pm)</option>
+              <option>Evening (5pm&ndash;7pm)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Request my callback</button>
+        </form>
+      </div>
+
+      <div class="annot">
+      <span class="annot-tag">FORM-001 &middot; FORM-002 &middot; FORM-003 &middot; SVC-005</span>
+      <p>Approach summary: 'tailored forms with triage and callback booking' as the core conversion fix. Competitor analysis scored Thompsons 4/10 on conversion experience; a short qualifying flow (type, time limits, callback slot) replaces the generic contact form the current site routes everything to.</p>
+      </div>
     </div></section>
-      <div class="two-col">
-        <div>
-          <section class="section "><h2>Prefer to talk it through first?</h2><p>Call us free on <strong>0800 0 224 224</strong>, or request a callback and we'll ring you at a time that suits you.</p></section>
-        </div>
-        <div class="sidebar-box">
-          <h3>Request a callback</h3>
-          
-    <form onsubmit="event.preventDefault(); window.location='thank-you.html?from=callback';">
-      <div class="field"><label for="cb-name">Full name</label><input id="cb-name" required></div>
-      <div class="field"><label for="cb-phone">Phone number</label><input id="cb-phone" type="tel" required></div>
-      <div class="field"><label for="cb-time">Best time to call</label>
-        <select id="cb-time">
-          <option>Morning (9am&ndash;12pm)</option>
-          <option>Afternoon (12pm&ndash;5pm)</option>
-          <option>Evening (5pm&ndash;7pm)</option>
-        </select>
-      </div>
-      <button class="btn btn-primary" type="submit">Request a callback</button>
-      <div class="annot"><span class="annot-tag">FORM-006</span><p>Persistent, sitewide callback widget capturing enquiry type and preferred callback time (competitor review addition, based on Morrish Solicitors).</p></div>
-    </form>
-        </div>
-      </div>
+      <section class="section "><h2>Prefer to talk it through first?</h2><p>Call us free on <strong>0800 0 224 224</strong> &mdash; lines open Monday to Friday. If you already know which service you need, you can also <a href='services.html'>browse our services</a>.</p></section>
     </div>
+    <script>
+    function claimStep(n){
+      for(let i=1;i<=3;i++){
+        document.getElementById('step-'+i).style.display = (i===n) ? '' : 'none';
+        document.getElementById('dot-'+i).classList.toggle('active', i<=n);
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function claimWhenNote(){
+      const v = document.getElementById('sc-when').value;
+      const el = document.getElementById('when-note');
+      if(v === 'older' || v === 'unsure'){
+        el.textContent = "Time limits can be complex — for asbestos disease and some other claims, the clock starts when you first became aware, not when you were exposed. It's always worth talking to us.";
+        el.style.display = '';
+      } else { el.style.display = 'none'; }
+    }
+    </script>
 </main>
 
 <footer class="site-footer">
